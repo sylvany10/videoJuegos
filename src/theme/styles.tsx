@@ -24,7 +24,35 @@ export const styles=StyleSheet.create({
         color: "#5322af",
         fontWeight: 'bold'
     },
-    loading:{
-        
+    rootHome:{
+        flex: 1,
+        marginVertical: 55,
+        marginHorizontal: 20        
+    },
+    header:{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8
+    },
+    icon:{
+        flex: 1,
+        alignItems: 'flex-end',
+    },
+    modal:{
+        padding: 20,
+        backgroundColor: '#fff',
+        marginHorizontal: 20,
+        borderRadius: 10,
+        gap: 6
+    },
+    rootCard:{
+        flexDirection: 'row',
+        padding: 20,
+        alignItems: 'center'
+    },
+    fabMessage:{
+        position: 'absolute',
+        bottom: 15,
+        right: 20   
     }
 });
