@@ -54,5 +54,48 @@ export const styles=StyleSheet.create({
         position: 'absolute',
         bottom: 15,
         right: 20   
-    }
+    },
+    rootDetail:{
+        flex: 1,
+        paddingHorizontal: 20,
+        paddingVertical:20,
+        backgroundColor: '#fff',
+        gap: 20
+    },
+    textDetail:{
+        fontSize: 18,
+        fontWeight: 'bold',
+        marginBottom: 10
+    },
+    iconSingOut:{
+        marginTop:20,
+        alignItems: 'center',        
+    },
+    StartS:{
+        fontSize:55,
+        fontFamily: 'Pixeles',
+        color: '#0F0FD1',
+       
+    },
+    startContainer: {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: '#7EC0DE',
+},
+
+startButton: {
+  marginTop: 40,
+  backgroundColor: '#06C4B3',
+  paddingVertical: 14,
+  paddingHorizontal: 36,
+  borderRadius: 12,
+},
+
+startButtonText: {
+  fontFamily: 'Pixeles',
+  fontSize: 22,
+  color: '#0F0FD1',
+  textAlign: 'center',
+},
 });

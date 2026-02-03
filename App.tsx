@@ -8,12 +8,13 @@ import { StackNavigator } from './src/navigator/StackNavigator';
 
 const App = () => {
   return (
-    <NavigationContainer>
+    
     <PaperProvider>
-      <StackNavigator/>
-    </PaperProvider>    
-    </NavigationContainer> 
-  )
-}
+      <NavigationContainer>
+        <StackNavigator/>
+      </NavigationContainer>
+    </PaperProvider>        
+  );
+};
 
 export default App;

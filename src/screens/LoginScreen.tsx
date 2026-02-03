@@ -6,7 +6,6 @@ import { signInWithEmailAndPassword } from "@react-native-firebase/app/lib/inter
 import { auth } from "../config/firebaseConfig";
 import { CommonActions, useNavigation } from "@react-navigation/native";
 
-
 //interface - formulario login
 interface FormLogin {
   email: string;
@@ -46,33 +45,33 @@ export const LoginScreen = () => {
   };
 
   //función permitir inicio de sesión
-  const handleLoginUser = async() => {
-    if(!formLogin.email || !formLogin.password){
+  const handleLoginUser = async () => {
+    if (!formLogin.email || !formLogin.password) {
       setShowMessage({
         visible: true,
         message: "Completa todos los campos",
-        color: "#303378"
+        color: "#303378",
       });
       return;
     }
     //console.log(formLogin);
-    try{
+    try {
       const response = await signInWithEmailAndPassword(
         auth,
         formLogin.email,
-        formLogin.password
+        formLogin.password,
       );
+      navigation.dispatch(CommonActions.navigate({ name: "HomeScreen" }));
       //console.log(response);
-
-    }catch(ex){
+    } catch (ex) {
       console.log(ex);
-         setShowMessage({
+      setShowMessage({
         visible: true,
         message: "Usuario y/o constraseña inválida!",
-        color: "#F59C27"
+        color: "#F59C27",
       });
     }
-  }
+  };
 
   return (
     <View style={styles.root}>
@@ -83,21 +82,24 @@ export const LoginScreen = () => {
         placeholder="Escribe tu correo"
         keyboardType="email-address"
         value={formLogin.email}
-        onChangeText={(value) => handleSetValues('email', value)}
+        onChangeText={(value) => handleSetValues("email", value)}
         style={styles.imputs}
       />
       <TextInput
         label="Contraseña"
         mode="outlined"
         placeholder="Escribe tu contraseña"
-        secureTextEntry = {hiddenPassword}
-        right={<TextInput.Icon icon="eye" onPress={() => setHiddenPassword(!hiddenPassword)}/>}
+        secureTextEntry={hiddenPassword}
+        right={
+          <TextInput.Icon
+            icon="eye"
+            onPress={() => setHiddenPassword(!hiddenPassword)}
+          />
+        }
         onChangeText={(value) => handleSetValues("password", value)}
         style={styles.imputs}
       />
-      <Button mode="contained" 
-        onPress={handleLoginUser} 
-        style={styles.buttons}>
+      <Button mode="contained" onPress={handleLoginUser} style={styles.buttons}>
         Ingresar
       </Button>
       <Snackbar
@@ -107,11 +109,16 @@ export const LoginScreen = () => {
       >
         {showMessage.message}
       </Snackbar>
-      <Text 
-      style={styles.textRedirect}
-      onPress={() =>navigation.dispatch(CommonActions.navigate({name: 'RegisterScreen'}))}>
+      <Text
+        style={styles.textRedirect}
+        onPress={() =>
+          navigation.dispatch(
+            CommonActions.navigate({ name: "RegisterScreen" }),
+          )
+        }
+      >
         Aún no tienes cuenta? Crea una ahora!
-        </Text>
+      </Text>
     </View>
   );
 };

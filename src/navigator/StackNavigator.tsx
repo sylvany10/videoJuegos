@@ -8,22 +8,30 @@ import { onAuthStateChanged } from "@firebase/auth";
 import { View } from 'react-native';
 import { ActivityIndicator } from "react-native-paper";
 import { styles } from "../theme/styles";
+import { DetailMessageSreen } from "../screens/HomeScreen/DetailMessageSreen";
+import { StartScreen } from "../screens/StartScreen";
 
 //interface - routes screen
 interface Routes {
   name: string;
   screen: React.ComponentType<any>; //Component de React
+  headerShown?: boolean;
+  title?: string; 
 }
 
-//arreglo rutas - usuario no auntenticado
-const routesNoAuth: Routes[] = [
-  { name: "LoginScreen", screen: LoginScreen },
-  { name: "RegisterScreen", screen: RegisterScreen },
+//arreglo rutas 
+const routes: Routes[] = [
+  { name: 'LoginScreen', screen: LoginScreen },
+  { name: 'RegisterScreen', screen: RegisterScreen },
+  { name: 'HomeScreen', screen: HomeScreen },
+  { name: "StartScreen", screen: StartScreen},
+  { 
+    name: 'DetailScreen', 
+    screen: DetailMessageSreen, 
+    headerShown: true, 
+    title: 'Resumen Puntajes'
+  },
 ];
-
-//arreglo rutas - usuario autenticado
-const routesAuth: Routes[] = [
-  { name: "HomeScreen", screen: HomeScreen }];
 
 const Stack = createStackNavigator();
 
@@ -47,39 +55,28 @@ export const StackNavigator = () => {
     });
   }, []);
 
+  if (isLoading) {
+    return (
+      <View style={styles.root}>
+        <ActivityIndicator animating size={40} />
+      </View>
+    );
+  }
   return (
-    <>
-    {
-        isLoading ? (
-        <View style={styles.root}>
-             <ActivityIndicator 
-             animating={true} 
-             size={40}/>
-        </View>
-    ) : (
-        
-    <Stack.Navigator>
-      { 
-        !isAuth 
-        ?
-        routesNoAuth.map((item, index) => (
-            <Stack.Screen
-                key={index}
-                name={item.name}
-                options={{ headerShown: false }}
-                component={item.screen} />        
-      ))
-      :
-      routesAuth.map((item, index) => (
-            <Stack.Screen
-                key={index}
-                name={item.name}
-                options={{ headerShown: false }}
-                component={item.screen} />        
-      ))
-    }
+    <Stack.Navigator
+      initialRouteName={isAuth ? "HomeScreen" : "StartScreen"}
+    >
+      {routes.map((item, index) => (
+        <Stack.Screen
+          key={index}
+          name={item.name}
+          component={item.screen}
+          options={{
+            headerShown: item.headerShown ?? false,
+            title: item.title,
+          }}
+        />
+      ))}
     </Stack.Navigator>
-    )}
-    </>
   );
 };

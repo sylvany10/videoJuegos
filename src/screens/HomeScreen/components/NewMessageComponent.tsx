@@ -3,7 +3,7 @@ import { Button, Divider, IconButton, Modal, Portal, Text, TextInput } from 'rea
 import { styles } from '../../../theme/styles';
 import { View } from 'react-native';
 import { push, ref, set } from 'firebase/database';
-import { dbRealTime } from '../../../config/firebaseConfig';
+import { auth, dbRealTime } from '../../../config/firebaseConfig';
 
 
 //interface - paso de props
@@ -16,7 +16,7 @@ interface Props{
 interface FormMessage{
     to: string;
     score: string;
-    
+    game: string;
 }
 
 export const NewMessageComponent = ({showModalMessage, setShowModalMessage}: Props) => {
@@ -24,7 +24,8 @@ export const NewMessageComponent = ({showModalMessage, setShowModalMessage}: Pro
     //hook useState: cambiar el estado del formulario
     const [formMessage, setFormMessage] = useState<FormMessage>({
         to: '',
-        score: '',        
+        score: '',   
+        game: '',     
     });
 
     //función: cambiar los valores del formualario
@@ -34,11 +35,11 @@ export const NewMessageComponent = ({showModalMessage, setShowModalMessage}: Pro
 
     //funcion agregar los nuevos mensajes
     const handleSaveMessage = async() =>{
-        if(!formMessage.to || !formMessage.score){
+        if(!formMessage.to || !formMessage.score || !formMessage.game){
             return;
         }
         //1.crear referencia a la BDD - ruta de la tabla con la que se va a trabajar
-        const dbRef = ref(dbRealTime, 'scores');
+        const dbRef = ref(dbRealTime, 'scores/' + auth.currentUser?.uid);
         //2.creación de una colección que se irá agregando cada mensaje en la referencia de la BDD
         const saveMessage = push(dbRef);
         //3. Guardar los mensajes en Realtime Database
@@ -46,6 +47,7 @@ export const NewMessageComponent = ({showModalMessage, setShowModalMessage}: Pro
             await set(saveMessage, formMessage);
             //4. limpiar el formulario
             setFormMessage({
+                game: '',
                 score: '',
                 to: ''
             });
@@ -65,7 +67,8 @@ export const NewMessageComponent = ({showModalMessage, setShowModalMessage}: Pro
                     <View style={styles.icon}>
                      <IconButton 
                         icon="close-circle-outline"
-                        size={35}/>
+                        size={35}
+                        onPress={() =>setShowModalMessage(false)}/>
                     </View>
                 </View>
                 <Divider/>
@@ -77,7 +80,11 @@ export const NewMessageComponent = ({showModalMessage, setShowModalMessage}: Pro
                     label='Score'
                     mode='outlined'
                     onChangeText={(value) => handleSetValues('score', value)}/>                      
-                <Button mode='contained' onPress={handleSaveMessage}>Enviar</Button>          
+                <TextInput
+                    label='game'
+                    mode='outlined'
+                    onChangeText={(value) => handleSetValues('game', value)}/>  
+                <Button mode='contained' onPress={handleSaveMessage}>Enviar</Button>           
         </Modal>
       </Portal>
   )
